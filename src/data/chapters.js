@@ -1,0 +1,81 @@
+export const chapters = [
+  {
+    id: 'first-steps',
+    number: '01',
+    label: 'The first save',
+    title: 'Every great story starts somewhere.',
+    shortTitle: 'The first save',
+    description: 'Meet your project at the very beginning. Give Git a place to remember, choose what matters, and make your first snapshot.',
+    mood: 'A quiet morning. A blank folder. A story waiting to be told.',
+    objective: 'Make your first commit',
+    commands: ['git init', 'git status', 'git add .', 'git add file.py', 'git commit -m "message"'],
+    lesson: 'Git keeps a history of snapshots, not a magic copy of your whole computer. You decide what goes into each one.',
+    scene: 'origin'
+  },
+  {
+    id: 'the-long-road',
+    number: '02',
+    label: 'The long road',
+    title: 'Your work is ready to travel.',
+    shortTitle: 'The long road',
+    description: 'A local story can reach much further. Learn how to bring a project home, share your latest work, and read the chapters already written.',
+    mood: 'Past the edge of your desk, another world is waiting.',
+    objective: 'Travel between local and remote',
+    commands: ['git clone URL', 'git pull', 'git push', 'git log --oneline', 'git diff'],
+    lesson: 'A remote is a copy of your repository hosted elsewhere. Push sends your commits; pull brings remote commits into your local story.',
+    scene: 'journey'
+  },
+  {
+    id: 'meet-the-world',
+    number: '03',
+    label: 'Meet the world',
+    title: 'Give your project a home.',
+    shortTitle: 'Meet the world',
+    description: 'Connect your local project to GitHub and give your main line of work a name people recognize.',
+    mood: 'Pin your story to the map, then share the coordinates.',
+    objective: 'Connect a GitHub remote',
+    commands: ['git remote -v', 'git remote add origin URL', 'git remote set-url origin URL', 'git remote remove origin', 'git branch -M main'],
+    lesson: 'The name origin is a convention, not a special keyword. It is simply the nickname Git uses for your remote repository.',
+    scene: 'connection'
+  },
+  {
+    id: 'the-way-back',
+    number: '04',
+    label: 'The way back',
+    title: 'Not every turn has to be final.',
+    shortTitle: 'The way back',
+    description: 'Made a wrong turn? Explore the safer ways to undo, pause, and recover work—without losing sight of what each command changes.',
+    mood: 'Even the bravest heroes keep a map and a few save points.',
+    objective: 'Recover a change safely',
+    commands: ['git restore file.py', 'git restore --staged file.py', 'git reset --soft HEAD~1', 'git reset --mixed HEAD~1', 'git revert COMMIT_ID', 'git stash', 'git stash pop'],
+    lesson: 'Undo commands have different blast radiuses. Restore changes a file, revert adds a new undo commit, and reset moves a branch pointer.',
+    warning: 'git reset --hard permanently discards uncommitted changes. Avoid it unless you understand the consequences.',
+    scene: 'recovery'
+  },
+  {
+    id: 'fork-in-the-road',
+    number: '05',
+    label: 'A fork in the road',
+    title: 'Take the path less traveled.',
+    shortTitle: 'A fork in the road',
+    description: 'Branches let you try a new idea without changing the main story. Follow a side path, then bring the best parts back.',
+    mood: 'One story, many possible directions.',
+    objective: 'Create and merge a branch',
+    commands: ['git branch', 'git branch feature-name', 'git switch feature-name', 'git switch -c feature-name', 'git merge feature-name', 'git branch -d feature-name'],
+    lesson: 'A branch is a lightweight pointer to a commit. Switching branches changes which version of your files you are looking at.',
+    scene: 'branches'
+  },
+  {
+    id: 'beyond-the-map',
+    number: '06',
+    label: 'Beyond the map',
+    title: 'The little details tell a big story.',
+    shortTitle: 'Beyond the map',
+    description: 'Explore the tools that help you inspect, compare, annotate, and tidy up a repository with confidence.',
+    mood: 'Every line has a past. Every release marks a milestone.',
+    objective: 'Explore your repository',
+    commands: ['git show', 'git fetch', 'git diff main origin/main', 'git blame file.py', 'git tag v1.0', 'git clean -n'],
+    lesson: 'Fetch updates your remote-tracking branches without integrating them. The -n option previews git clean before it removes anything.',
+    scene: 'summit'
+  }
+];
