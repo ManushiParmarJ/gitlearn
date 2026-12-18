@@ -47,6 +47,10 @@ export default function GitPlayground({ chapter, gitState, input, onInputChange,
       </div>
       <p className="playground-intro">Try a command, watch your little project change, and see what Git remembers.</p>
 
+      <div className="playground-terminal">
+        <Terminal value={input} onChange={onInputChange} onRun={onRun} output={gitState.lastOutput} />
+      </div>
+
       <div className="quest-strip">
         <div className="quest-icon">✦</div>
         <div className="quest-copy"><span>CHAPTER QUEST</span><strong>{chapter.objective}</strong></div>
@@ -99,7 +103,6 @@ export default function GitPlayground({ chapter, gitState, input, onInputChange,
               })}
             </div>
           </div>
-          <Terminal value={input} onChange={onInputChange} onRun={onRun} output={gitState.lastOutput} />
         </div>
       </div>
       <div className="lesson-note">

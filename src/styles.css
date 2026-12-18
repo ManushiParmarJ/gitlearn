@@ -62,8 +62,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .top-progress-label i { color: #aaa99b; font-style: normal; font-size: 9px; }
 .top-progress-track { height: 3px; border-radius: 6px; background: #e5e1d7; overflow: hidden; }
 .top-progress-track i { height: 100%; display: block; background: #728b6e; transition: width .45s ease; }
-.avatar-seal { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; background: #e8e6d9; color: #637962; font: 600 12px var(--display); position: relative; }
-.avatar-seal span { position: absolute; font-size: 8px; color: #cf8658; right: -2px; top: -1px; }
 
 .page-layout { max-width: 1600px; margin: 0 auto; padding: 0 clamp(24px, 4vw, 65px); display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: clamp(42px, 6.1vw, 96px); }
 .chapter-sidebar { position: sticky; top: 76px; height: calc(100vh - 76px); min-height: 620px; border-right: 1px solid #e6e2d7; padding: 37px 24px 24px 0; display: flex; flex-direction: column; }
@@ -336,7 +334,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .atlas-button { font-size: 0; }
   .atlas-button span { font-size: 12px; margin: 0; }
   .topbar-actions { gap: 12px; }
-  .avatar-seal { width: 28px; height: 28px; }
   .page-layout { padding: 0 17px; }
   .chapter-sidebar { padding-top: 14px; }
   .chapter-link { flex-basis: 145px; }
@@ -380,4 +377,109 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+body { font-size: 16px; }
+.playground-terminal { margin: 16px 0 18px; animation: appear .35s both; }
+.playground-terminal .terminal-card { margin: 0; }
+.brand-name { font-size: 22px; }
+.brand-edition, .topbar-center { font-size: 10px; }
+.topbar-actions { gap: 20px; }
+.atlas-button { font-size: 14px; }
+.atlas-button kbd { margin-left: 7px; padding: 2px 6px; border: 1px solid #dedbd0; border-radius: 4px; color: #858779; background: #f4f1e8; font: 10px var(--mono); }
+.top-progress { width: 112px; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; border-radius: 4px; }
+.top-progress:hover .top-progress-track { background: #dcded1; }
+.top-progress-label span { font-size: 9px; }
+.top-progress-label strong { font-size: 13px; }
+.top-progress-label i { font-size: 10px; }
+.eyebrow, .map-count { font-size: 9px; }
+.map-count { font-size: 8px; }
+.chapter-link { min-height: 68px; }
+.chapter-node { font-size: 11px; }
+.chapter-link-title { font-size: 13px; }
+.chapter-link-sub { font-size: 10px; }
+.map-note p { font-size: 13px; }
+.note-signature { font-size: 10px; }
+.breadcrumb { font-size: 9px; }
+.chapter-kicker { font-size: 10px; }
+.chapter-description { font-size: 15px; }
+.story-quote { font-size: 13px; }
+.primary-button { font-size: 13px; }
+.time-note { font-size: 11px; }
+.chapter-pager { font-size: 11px; }
+.chapter-pager button { width: 30px; height: 30px; font-size: 13px; }
+.pager-hint { font-size: 9px; }
+.art-caption { font-size: 11px; }
+.chapter-divider { font-size: 9px; }
+.section-eyebrow { font-size: 9px; }
+.section-heading h2 { font-size: 32px; }
+.hands-on-tag { font-size: 9px; }
+.playground-intro { font-size: 14px; }
+.quest-copy span { font-size: 9px; }
+.quest-copy strong { font-size: 13px; }
+.quest-status { font-size: 9px; }
+.workbench-panel-head { font-size: 9px; }
+.file-count, .command-total { font-size: 9px; }
+.file-tree { font-size: 12px; }
+.file-icon { font-size: 9px; }
+.file-state { font-size: 10px; }
+.file-tree-hint { font-size: 9px; }
+.graph-heading { font-size: 9px; }
+.graph-branch { font-size: 9px; }
+.graph-label, .graph-empty { font-size: 9px; }
+.graph-origin-label { font-size: 9px; }
+.graph-legend { font-size: 9px; }
+.command-chip-code { font-size: 11px; }
+.command-chip-purpose { font-size: 10px; }
+.terminal-name { font-size: 9px; }
+.terminal-live { font-size: 9px; }
+.terminal-project { font-size: 10px; }
+.terminal-output { font-size: 10px; }
+.terminal-form input { font-size: 11px; }
+.run-button { font-size: 10px; }
+.terminal-foot { font-size: 8px; }
+.lesson-note p { font-size: 11px; }
+.lesson-note p strong { font-size: 11px; }
+.safety-note strong { font-size: 12px; }
+.safety-note p { font-size: 11px; }
+.safety-stamp { font-size: 8px; }
+.page-footer { font-size: 9px; }
+.page-footer > span { font-size: 8px; }
+.reference-topline { font-size: 9px; }
+.reference-title-row h2 { font-size: 32px; }
+.reference-search input { font-size: 13px; }
+.reference-group h3 { font-size: 13px; }
+.reference-row code { font-size: 11px; }
+.reference-row small { font-size: 11px; }
+.reference-footer { font-size: 9px; }
+
+.chapter-link:hover .chapter-node { transform: rotate(-8deg) scale(1.06); }
+.chapter-link:focus-visible { outline-offset: 1px; }
+.chapter-pager button:hover:not(:disabled) { transform: translateY(-2px); }
+
+@media (max-width: 820px) {
+  .chapter-link { min-height: 57px; }
+}
+@media (max-width: 620px) {
+  .brand-name { font-size: 20px; }
+  .atlas-button { font-size: 0; }
+  .atlas-button kbd { display: none; }
+  .topbar-actions { gap: 14px; }
+  .chapter-link-title { font-size: 12px; }
+  .chapter-link-sub { font-size: 9px; }
+  .breadcrumb { font-size: 8px; gap: 7px; }
+  .chapter-title { font-size: clamp(38px, 10.5vw, 51px); }
+  .chapter-description { font-size: 15px; }
+  .story-quote { font-size: 12px; }
+  .pager-hint { font-size: 8px; }
+  .section-heading h2 { font-size: 29px; }
+  .playground-intro { font-size: 13px; }
+  .quest-status { font-size: 8px; }
+  .graph-heading { font-size: 9px; }
+  .command-chip-code { font-size: 11px; }
+  .command-chip-purpose { font-size: 10px; }
+  .terminal-foot { font-size: 8px; }
+  .page-footer { font-size: 8px; }
+  .page-footer > span { font-size: 7px; }
+  .reference-title-row h2 { font-size: 29px; }
 }
