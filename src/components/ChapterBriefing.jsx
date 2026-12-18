@@ -50,7 +50,7 @@ export default function ChapterBriefing({ chapter, currentIndex, total, onContin
           <button onClick={onPrevious} disabled={currentIndex === 0} aria-label="Previous chapter">←</button>
           <span>{String(currentIndex + 1).padStart(2, '0')} <i>/</i> {String(total).padStart(2, '0')}</span>
           <button onClick={onNext} disabled={currentIndex === total - 1} aria-label="Next chapter">→</button>
-          <span className="pager-hint">CHOOSE YOUR NEXT PAGE</span>
+          <span className="pager-hint">ALT + ← / →</span>
         </div>
       </div>
       <SceneIllustration scene={chapter.scene} />

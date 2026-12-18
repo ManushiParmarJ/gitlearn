@@ -47,7 +47,7 @@ export default function CommandReference({ onClose, onPickCommand }) {
           ))}
           {!filtered.length && <div className="no-results">No matches yet. Try another word.</div>}
         </div>
-        <div className="reference-footer"><span>✦ CLICK ANY COMMAND TO TRY IT</span><span>GIT FABLE / VOL. 01</span></div>
+        <div className="reference-footer"><span>✦ CLICK ANY COMMAND TO TRY IT</span><span>LEARNGIT / VOL. 01</span></div>
       </section>
     </div>
   );
