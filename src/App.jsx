@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import ChapterBriefing from './components/ChapterBriefing.jsx';
 import ChapterMap from './components/ChapterMap.jsx';
 import CommandReference from './components/CommandReference.jsx';
@@ -26,6 +26,7 @@ export default function App() {
   function chooseChapter(id) {
     setActiveId(id);
     setToast('');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function runCommand(command) {
@@ -37,6 +38,34 @@ export default function App() {
     const next = chapters[Math.max(0, Math.min(chapters.length - 1, index))];
     chooseChapter(next.id);
   }
+
+  function continueJourney() {
+    const nextChapter = chapters.find(item => !quest.completed.includes(item.id));
+    if (nextChapter) chooseChapter(nextChapter.id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  useEffect(() => {
+    function handleNavigationKeys(event) {
+      if (referenceOpen) return;
+      const typing = ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName);
+      if (typing) return;
+
+      if (event.altKey && event.key === 'ArrowRight') {
+        event.preventDefault();
+        goToChapter(currentIndex + 1);
+      } else if (event.altKey && event.key === 'ArrowLeft') {
+        event.preventDefault();
+        goToChapter(currentIndex - 1);
+      } else if (event.key === '/') {
+        event.preventDefault();
+        setReferenceOpen(true);
+      }
+    }
+
+    window.addEventListener('keydown', handleNavigationKeys);
+    return () => window.removeEventListener('keydown', handleNavigationKeys);
+  }, [currentIndex, referenceOpen]);
 
   function exploreChapter() {
     document.getElementById('playground')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -58,19 +87,18 @@ export default function App() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <a className="brand" href="#" onClick={event => { event.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} aria-label="Git Fable home">
+        <a className="brand" href="#" onClick={event => { event.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} aria-label="LearnGit home">
           <LogoMark />
-          <span className="brand-name">git<span>fable</span></span>
+          <span className="brand-name">Learn<span>Git</span></span>
           <span className="brand-edition">A LITTLE ADVENTURE IN GIT</span>
         </a>
         <div className="topbar-center"><span className="tiny-sun">✦</span> YOUR FIELD GUIDE TO VERSION CONTROL</div>
         <div className="topbar-actions">
-          <button className="atlas-button" onClick={() => setReferenceOpen(true)}><span>⌘</span> Command atlas</button>
-          <div className="top-progress" aria-label={`${progress.percent}% of chapters completed`}>
+          <button className="atlas-button" onClick={() => setReferenceOpen(true)}><span>⌘</span> Command atlas <kbd>/</kbd></button>
+          <button className="top-progress" onClick={continueJourney} aria-label={`Continue your journey, ${progress.percent}% of chapters completed`}>
             <div className="top-progress-label"><span>YOUR JOURNEY</span><strong>{String(progress.completed).padStart(2, '0')}<i>/{String(progress.total).padStart(2, '0')}</i></strong></div>
             <div className="top-progress-track"><i style={{ width: `${progress.percent}%` }} /></div>
-          </div>
-          <div className="avatar-seal">J<span>✦</span></div>
+          </button>
         </div>
       </header>
 
@@ -78,18 +106,6 @@ export default function App() {
         <ChapterMap chapters={chapters} activeId={activeId} completed={quest.completed} onSelect={chooseChapter} />
         <div className="story-content">
           <div className="breadcrumb"><span>FIELD NOTES</span><i>/</i><span>THE GIT ADVENTURE</span><i>/</i><strong>CH. {chapter.number}</strong></div>
-          <ChapterBriefing
-            chapter={chapter}
-            currentIndex={currentIndex}
-            total={chapters.length}
-            completed={isComplete}
-            onContinue={exploreChapter}
-            onPrevious={() => goToChapter(currentIndex - 1)}
-            onNext={() => goToChapter(currentIndex + 1)}
-          />
-
-          <div className="chapter-divider"><span>✦</span><i /><span>THE ADVENTURE CONTINUES</span><i /><span>✦</span></div>
-
           <GitPlayground
             chapter={chapter}
             gitState={gitState}
@@ -98,6 +114,18 @@ export default function App() {
             onRun={runCommand}
             onComplete={markComplete}
             completed={isComplete}
+          />
+
+          <div className="chapter-divider"><span>✦</span><i /><span>THE STORY BEGINS</span><i /><span>✦</span></div>
+
+          <ChapterBriefing
+            chapter={chapter}
+            currentIndex={currentIndex}
+            total={chapters.length}
+            completed={isComplete}
+            onContinue={exploreChapter}
+            onPrevious={() => goToChapter(currentIndex - 1)}
+            onNext={() => goToChapter(currentIndex + 1)}
           />
           {chapter.warning && (
             <aside className="safety-note">
